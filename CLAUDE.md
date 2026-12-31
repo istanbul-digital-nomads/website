@@ -77,3 +77,27 @@ All user-facing content (guides, blog posts, FAQ answers, UI text, meta descript
 
 ### Commits
 - Never add `Co-Authored-By` lines to commit messages
+
+## Finishing a worktree
+
+Work in a worktree is not complete until these three are done. Do them once it
+is merged, or pushed and handed over:
+
+1. **Clear the leftovers.** Delete what can be rebuilt: `node_modules`,
+   `vendor`, build output, caches, logs, scratch databases and downloaded data
+   (for a symlink, the link and never its target). Then run
+   `git worktree remove <path>` from the main checkout, only when `git status`
+   is clean, every commit is on the remote and no process uses it. Never use
+   `--force` or `rm -rf` on a worktree. Read the ignored files first: a
+   database, notes or an `.env` value that exists nowhere else is kept and
+   reported. Leave branches, Docker volumes and other sessions' worktrees
+   alone. From inside the worktree, clear the rebuildable files and tell the
+   user it is ready to remove.
+2. **File the documentation by category.** Use the folder in `docs/` for the
+   subject (`agents/`, `i18n/`, `legal/`, `plan/`), and `CHANGELOG.md` for what
+   users see.
+3. **Tune the sizes.** Keep this file short: a rule or a pointer here, the detail
+   in the docs. Compress images and assets the work added, and commit no build
+   output, dumps or large data.
+
+Say in the final report what was removed, what was kept and why.
